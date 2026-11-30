@@ -1,0 +1,35 @@
+/* SOYDAVO website concept: shared styles for every page */
+body{margin:0;background:#F4FBF5}
+a{color:#0B1F9E}a:hover{color:#071466}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes sink{to{opacity:.15;transform:scale(.94)}}
+@keyframes word{from{opacity:0;transform:translateY(70%) rotate(4deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes loader{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes pulse{0%{transform:scale(.6);opacity:0}40%{transform:scale(1);opacity:1}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0 round 32px)}to{clip-path:inset(0 0 0 0 round 32px)}}
+@keyframes heroOut{to{opacity:0;transform:translateY(-80px) scale(.96)}}@keyframes zoomIn{to{transform:scale(1.15)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.loader{animation:loader 1.8s ease forwards;pointer-events:none}.loader .mark{animation:pulse 1.2s cubic-bezier(.2,.7,.2,1) both}
+.w{display:inline-block;animation:word .9s cubic-bezier(.2,.7,.2,1) both}
+.marq{animation:marquee 28s linear infinite}
+@supports (animation-timeline: view()){
+.hero-out{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0px 700px}.hero-img{animation:zoomIn linear both;animation-timeline:scroll(root);animation-range:0px 900px}
+.pg{animation:rise linear both,sink linear both;animation-timeline:view(),view();animation-range:entry 0% entry 35%,exit 25% exit 100%}
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+.panel{animation:rise linear both,sink linear both;animation-timeline:view(),view();animation-range:entry 10% contain 0%,exit 0% exit 70%}
+.clip{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.bar{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}
+.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.lift:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(11,31,158,.18)}
+@media (max-width:900px){.stk{position:static!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.loader{display:none}}
+
+/* phones and tablets */
+@media (max-width:900px){.hero{position:relative!important;height:auto!important}.hdr{position:relative!important}.hdr nav{gap:14px!important;font-size:14px!important}.hero-ov{background:rgba(7,20,102,.82)!important}}
+@media (prefers-reduced-motion: reduce){.loader{display:none!important}}
+/* fallback animations for browsers without scroll-driven animations (Safari, Firefox) */
+html.js-anim .rv,html.js-anim .pg,html.js-anim .panel{opacity:0;transform:translateY(60px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js-anim .clip{clip-path:inset(0 0 100% 0 round 32px);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1)}
+html.js-anim .bar{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+html.js-anim .in{opacity:1!important;transform:none!important;clip-path:inset(0 0 0 0 round 32px)!important}
+html{scroll-behavior:smooth}
